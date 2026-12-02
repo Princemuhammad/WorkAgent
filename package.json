@@ -1,0 +1,21 @@
+{
+  "name": "survey-bot-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WhatsApp & Messenger post-conversation survey bot POC, Qualtrics-driven, orchestrated by n8n.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/",
+    "inspect": "node scripts/qx-inspect.js",
+    "capture": "node scripts/qx-capture.js",
+    "mock": "node scripts/mock-qualtrics.js",
+    "build:workflows": "node scripts/build-workflows.js",
+    "deploy:workflows": "node scripts/deploy-workflows.js",
+    "simulate": "node scripts/simulate.js",
+    "sim:up": "docker compose --profile sim up -d",
+    "live:up": "docker compose --profile live up -d",
+    "down": "docker compose --profile sim --profile live down",
+    "db:reset": "bash scripts/db-reset.sh"
+  }
+}

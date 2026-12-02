@@ -1,0 +1,31 @@
+{
+  "_comment": "System messages only (CLAUDE.md section 2). Question and choice text always comes from Qualtrics. The LLM never writes customer-facing text. Placeholders: none.",
+  "EN": {
+    "greeting": "Thanks for chatting with us today. We'd love your quick feedback. It takes under a minute.",
+    "reask_choice": "Sorry, I didn't catch that. Please tap one of the options below.",
+    "reask_number": "Sorry, I didn't catch that. Please reply with a number from 0 to 10.",
+    "reask_required": "This question needs an answer before we can continue.",
+    "nps_prompt": "Reply with a number from 0 to 10.",
+    "skip_label": "Skip",
+    "list_button": "Choose",
+    "handover": "Thank you for telling us. We've stopped the survey and a member of our team will follow up with you.",
+    "thank_you": "Thank you for your feedback. Have a great day!",
+    "thank_you_detractor": "Thank you for your feedback. We're sorry we fell short. A member of our team will contact you.",
+    "session_expired": "Sorry, this survey has expired. Thank you for your time.",
+    "error_generic": "Sorry, something went wrong on our side. Thank you for your time."
+  },
+  "FR": {
+    "greeting": "Merci d'avoir échangé avec nous aujourd'hui. Votre avis nous intéresse : cela prend moins d'une minute.",
+    "reask_choice": "Désolé, je n'ai pas compris. Merci de choisir l'une des options ci-dessous.",
+    "reask_number": "Désolé, je n'ai pas compris. Merci de répondre par un chiffre de 0 à 10.",
+    "reask_required": "Cette question nécessite une réponse pour continuer.",
+    "nps_prompt": "Répondez par un chiffre de 0 à 10.",
+    "skip_label": "Passer",
+    "list_button": "Choisir",
+    "handover": "Merci de nous l'avoir signalé. Nous avons arrêté le questionnaire et un membre de notre équipe vous recontactera.",
+    "thank_you": "Merci pour votre avis. Bonne journée !",
+    "thank_you_detractor": "Merci pour votre avis. Nous sommes désolés de ne pas avoir été à la hauteur. Un membre de notre équipe vous contactera.",
+    "session_expired": "Désolé, ce questionnaire a expiré. Merci pour votre temps.",
+    "error_generic": "Désolé, un problème est survenu de notre côté. Merci pour votre temps."
+  }
+}

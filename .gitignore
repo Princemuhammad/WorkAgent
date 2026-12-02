@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local runtime data
+.data/
+*.log
+
+# Raw (unredacted) Qualtrics captures never leave the machine
+test/fixtures/qualtrics/raw/

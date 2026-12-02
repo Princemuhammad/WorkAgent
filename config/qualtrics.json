@@ -1,0 +1,31 @@
+{
+  "_comment": "Qualtrics mapping. QIDs and choice IDs are Qualtrics internal IDs (QID1, choice '1'...), not the Q1/Q2 export tags. Placeholders below are CONFIRMED in M2 from real captures.",
+  "surveyIdEnv": "QUALTRICS_SURVEY_ID",
+  "supportedLanguages": ["EN", "FR"],
+  "defaultLanguageEnv": "QX_DEFAULT_LANGUAGE",
+  "embeddedData": {
+    "_comment": "Qualtrics field name -> source in the start request / runtime.",
+    "required": ["conversationId", "channel", "agent", "queue", "caseId", "language", "botVersion"],
+    "mapping": {
+      "conversationId": "start.conversationId",
+      "channel": "start.channel",
+      "agent": "start.agent",
+      "queue": "start.queue",
+      "caseId": "start.caseId",
+      "language": "start.language",
+      "botVersion": "env.BOT_VERSION"
+    }
+  },
+  "roles": {
+    "_comment": "Which questions carry the scores. Values come from Qualtrics recodes, never label text.",
+    "csat":     { "qid": "QID1", "recodes": { "1": 3, "2": 2, "3": 1 }, "detractorAtOrBelow": 1 },
+    "resolved": { "qid": "QID2", "recodes": { "1": 1, "2": 0 }, "unresolvedValue": 0 },
+    "nps":      { "qid": null, "detractorAtOrBelow": 6 }
+  },
+  "labelOverrides": {
+    "_comment": "Optional short labels for channel rendering, keyed language -> QID -> choiceId. Used only when the Qualtrics label exceeds a channel limit.",
+    "EN": {},
+    "FR": {}
+  },
+  "labelMaxLength": 20
+}

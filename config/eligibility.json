@@ -1,0 +1,7 @@
+{
+  "_comment": "Stand-in for the CI-Journeys decision (CLAUDE.md section 5.5).",
+  "sampling_percent": 100,
+  "frequency_window_days": 30,
+  "exclusion_flags": ["open_complaint", "fraud_case", "vulnerable"],
+  "service_window_hours": 24
+}

@@ -1,0 +1,117 @@
+# Survey bot POC runtime.
+#
+#   docker compose --profile sim up -d     # simulation: + mock Qualtrics + mailpit (SMTP sink)
+#   docker compose --profile live up -d    # live: + cloudflared quick tunnel (public HTTPS for Meta webhooks)
+#
+# Images are pinned. n8n stores its own data in the "n8n" database; the bot's
+# tables live in POSTGRES_DB (default "survey").
+
+name: survey-bot-poc
+
+x-common-env: &common-env
+  TZ: ${TIMEZONE:-Indian/Mauritius}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      POSTGRES_USER: ${POSTGRES_USER:-survey}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-survey}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Init scripts run once, on an empty volume, in filename order.
+      - ./db/00-n8n-db.sql:/docker-entrypoint-initdb.d/00-n8n-db.sql:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/10-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/20-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.4.2
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${N8N_PORT:-5678}:5678"
+    # The whole .env is passed through so workflows can read config via $env.
+    # Secrets therefore exist inside the n8n container only; never echo them in nodes.
+    env_file: .env
+    environment:
+      <<: *common-env
+      GENERIC_TIMEZONE: ${TIMEZONE:-Indian/Mauritius}
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: ${POSTGRES_USER:-survey}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env}
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: 5678
+      # Listen on IPv4 explicitly; n8n defaults to "::", which fails on hosts without IPv6.
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      WEBHOOK_URL: ${WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
+      # Workflows read config from $env (n8n blocks this by default).
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      # Code nodes need crypto for HMAC signature checks and hashing.
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./config:/config:ro
+
+  mock-qualtrics:
+    profiles: ["sim"]
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "scripts/mock-qualtrics.js"]
+    environment:
+      <<: *common-env
+      PORT: 8080
+      FIXTURES_DIR: /app/test/fixtures/qualtrics
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./lib:/app/lib:ro
+      - ./test/fixtures/qualtrics:/app/test/fixtures/qualtrics:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    # SMTP sink for alert emails in simulation. UI on http://localhost:8025
+    profiles: ["sim"]
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
+  tunnel:
+    # Cloudflare quick tunnel: prints a random https://*.trycloudflare.com URL
+    # in its logs (docker compose logs tunnel). Put it in WEBHOOK_PUBLIC_URL,
+    # restart n8n, then register the webhook URLs in the Meta app (human step 5).
+    # The URL changes on every restart; use a named tunnel or ngrok domain for stability.
+    profiles: ["live"]
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    depends_on: [n8n]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://n8n:5678"]
+
+volumes:
+  pgdata:
+  n8ndata:
