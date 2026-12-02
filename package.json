@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.js\"",
     "inspect": "node scripts/qx-inspect.js",
     "capture": "node scripts/qx-capture.js",
     "mock": "node scripts/mock-qualtrics.js",

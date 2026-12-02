@@ -1,0 +1,27 @@
+{
+  "object": "page",
+  "entry": [
+    {
+      "id": "PAGE_TEST_0001",
+      "time": 1764673225000,
+      "changes": [
+        {
+          "field": "messaging_postbacks",
+          "value": {
+            "sender": {
+              "user_ref": "USERREF_TEST_0001"
+            },
+            "recipient": {
+              "id": "PAGE_TEST_0001"
+            },
+            "timestamp": "1764673225123",
+            "postback": {
+              "title": "Skip",
+              "payload": "qx|11111111-2222-4333-8444-555555555555|QID4|__skip"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

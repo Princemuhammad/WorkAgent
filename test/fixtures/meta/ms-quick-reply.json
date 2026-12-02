@@ -1,0 +1,27 @@
+{
+  "object": "page",
+  "entry": [
+    {
+      "id": "PAGE_TEST_0001",
+      "time": 1764673200000,
+      "messaging": [
+        {
+          "sender": {
+            "id": "PSID_TEST_0001"
+          },
+          "recipient": {
+            "id": "PAGE_TEST_0001"
+          },
+          "timestamp": 1764673210123,
+          "message": {
+            "mid": "m_TEST_QR_0001",
+            "text": "Good",
+            "quick_reply": {
+              "payload": "qx|11111111-2222-4333-8444-555555555555|QID1|1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

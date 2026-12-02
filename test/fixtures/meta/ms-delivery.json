@@ -1,0 +1,25 @@
+{
+  "object": "page",
+  "entry": [
+    {
+      "id": "PAGE_TEST_0001",
+      "time": 1764673200000,
+      "messaging": [
+        {
+          "sender": {
+            "id": "PSID_TEST_0001"
+          },
+          "recipient": {
+            "id": "PAGE_TEST_0001"
+          },
+          "delivery": {
+            "mids": [
+              "m_TEST_ECHO_0001"
+            ],
+            "watermark": 1764673230000
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "object": "page",
+  "entry": [
+    {
+      "id": "PAGE_TEST_0001",
+      "time": 1764673200000,
+      "messaging": [
+        {
+          "sender": {
+            "id": "PSID_TEST_0001"
+          },
+          "recipient": {
+            "id": "PAGE_TEST_0001"
+          },
+          "timestamp": 1764673240123,
+          "read": {
+            "watermark": 1764673230000
+          }
+        }
+      ]
+    }
+  ]
+}

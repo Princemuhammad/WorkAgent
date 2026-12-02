@@ -1,0 +1,26 @@
+{
+  "object": "page",
+  "entry": [
+    {
+      "id": "PAGE_TEST_0001",
+      "time": 1764673200000,
+      "messaging": [
+        {
+          "sender": {
+            "id": "PAGE_TEST_0001"
+          },
+          "recipient": {
+            "id": "PSID_TEST_0001"
+          },
+          "timestamp": 1764673230123,
+          "message": {
+            "is_echo": true,
+            "app_id": 1000000000000001,
+            "mid": "m_TEST_ECHO_0001",
+            "text": "How was your experience today?"
+          }
+        }
+      ]
+    }
+  ]
+}
