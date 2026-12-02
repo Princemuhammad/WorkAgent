@@ -24,7 +24,7 @@ The standing brief for this project is [`CLAUDE.md`](CLAUDE.md).
 | M0 | Plan | ✅ approved |
 | M1 | Scaffold | ✅ compose stack, schema, seed, config |
 | M2 | Qualtrics discovery | ⏳ waiting on Qualtrics survey + API token |
-| M3 | Core logic (`lib/`) | ⏳ |
+| M3 | Core logic (`lib/`) | 🟡 M3a done (normalise, redact, eligibility, render, llmSchema: 47 tests); qxMap + engine wait on M2 |
 | M4 | Workflows in simulation | ⏳ |
 | M5 | Live WhatsApp | ⏳ |
 | M6 | Live Messenger | ⏳ |
@@ -88,4 +88,4 @@ _Filled in at M5/M6._
 
 ## Survey
 
-Build the Qualtrics survey by hand from [`docs/qualtrics-survey-spec.md`](docs/qualtrics-survey-spec.md).
+Build the Qualtrics survey by hand from [`docs/qualtrics-survey-spec.md`](docs/qualtrics-survey-spec.md). API findings so far: [`docs/qualtrics-api-notes.md`](docs/qualtrics-api-notes.md).
